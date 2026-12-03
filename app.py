@@ -2,30 +2,29 @@ from flask import Flask
 
 app = Flask(__name__)
 
-menu = """
-<nav>
-    <a href="/">Inicio</a> |
-    <a href="/sobre">Sobre</a> |
-    <a href="/contato">Contato</a> 
-</nav>
-<hr>
-"""
-
 @app.route("/")
 def inicio():
-    return menu + "<h1>Pagina Inicial!</a><p>Bem-vindo(a) ao meu site!</p>"
-    
-@app.route("/sobre")
-def sobre():
-    return menu + "<h1>Sobre</h1><p>Site feito com python e Flask</p>"
+    return """
+<h1>Exemplos de Rotas Dinamicas</h1>
+<ul>
+    <li><a href="/aluno/Maria">Testar / aluno/Maria</a></li>
+    <li><a href="/aluno/João">Testar / aluno/João</a></li>
+    <li><a href="/idade/Ana/16">Testar / idade/ana/16</a></li>
+    <li><a href="/idade/Carlos/20">Testar / idade/Carlos/20</a></li>
+</ul>
+"""
 
-@app.route("/contato")
-def contato():
-    return menu + (
-        "<h1>Contato</h1>"
-        "<p>Email: contato@meusite.com</p>"
-        "<p>Tel: (51) 99999-9999</p>" 
-    )
+@app.route("/aluno/<nome>")
+def aluno(nome):
+    return f"<h1>Bem-vindo, {nome}!</h1>"
+
+@app.route("/idade/<nome>/<int:idade>")
+def ver_idade(nome, idade):
+    if idade >= 18:
+        status = "maior idade"
+    else:
+        status = "menor idade"
+    return f"<h1> {nome} tem {idade} anos {status}</h1>"
 
 if __name__ == "__main__":
     app.run(debug=True)
