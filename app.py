@@ -1,30 +1,45 @@
-from flask import Flask
+from flask import Flask, request
 
 app = Flask(__name__)
 
 @app.route("/")
 def inicio():
     return """
-<h1>Exemplos de Rotas Dinamicas</h1>
-<ul>
-    <li><a href="/aluno/Maria">Testar / aluno/Maria</a></li>
-    <li><a href="/aluno/João">Testar / aluno/João</a></li>
-    <li><a href="/idade/Ana/16">Testar / idade/ana/16</a></li>
-    <li><a href="/idade/Carlos/20">Testar / idade/Carlos/20</a></li>
-</ul>
+<h1>Página inicial</h1>
+<p>Teste acessar uma rota inexistente, como <a href="/nao-existe">/nao-existe</a></p>
 """
 
-@app.route("/aluno/<nome>")
-def aluno(nome):
-    return f"<h1>Bem-vindo, {nome}!</h1>"
+@app.route("/erro-teste")
+def erro_teste():
+    resultado = 10 / 0
+    return str(resultado)
 
-@app.route("/idade/<nome>/<int:idade>")
-def ver_idade(nome, idade):
-    if idade >= 18:
-        status = "maior idade"
-    else:
-        status = "menor idade"
-    return f"<h1> {nome} tem {idade} anos {status}</h1>"
+@app.errorhandler(404)
+def pagina_nao_encontrada(erro):
+    caminho_tentado = request.path
+    return f"""
+<div style="font-family: Arial, sans-serif; text-align: center; margin-top: 60px;">
+<h1 style="font-size: 72px; color: #d9834f; margin-bottom: 10px;">404</h1>
+<h2>Ops! Página não encontrada</h2>
+<p>O endereço <strong><code>{caminho_tentado}</code></strong> não existe neste servidor.</p>
+<p style="color: #666; font-size: 14px;">Detalhe técnico: {erro}</p>
+<br>
+<a href="/" style="padding: 10px 20px; background-color: #0275d8;
+color: white; text-decoration: none; border-radius: 5px;">Voltar para o início</a>
+</div>
+""", 404
+
+@app.errorhandler(500)
+def erro_interno(erro):
+    return """
+    <div style="font-family: Arial, sans-serif; text-align: center; margin-top: 60px;">
+<h1 style="font-size: 72px; color: #f0ad4e; margin-bottom: 10px;">500</h1>
+<h2>Erro interno no servidor</h2>
+<p>Ocorreu uma falha ao processar a solicitação.</p>
+<br>
+<a href="/" style="padding: 10px 20px; background-color: #5bc0de; color: white; text-decoration: none; border-radius: 5px;">Voltar para o início</a>
+</div>
+""", 500
 
 if __name__ == "__main__":
     app.run(debug=True)
