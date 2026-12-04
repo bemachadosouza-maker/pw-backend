@@ -7,6 +7,7 @@ def incio():
         "index.html",
         Titulo = "Meu site Incrivel",
         mensagem = "Bem-vindo(a)",
+        clima = "Ensolarado",
         autor = "Bernardo"
 )
 if __name__ == "__main__":
