@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -7,37 +8,14 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-        <h1>{{ titulo }}</h1>    
 
-        <p>{{ mensagem }}</p>
+    <h1>Minhas imagens</h1>
 
-        <table>
-            <thead>
-                <tr>
-                    <th>Tecnologia</th>
-                    <th>Camada</th>
-                    <th>Status</th>
-                </tr>
-            </thead>
-            <body>
-                <tr>
-                    <td>Python + Flask</td>
-                    <td>Back-end</td>
-                    <td>Ativo</td>
-                </tr>
-                <tr>
-                    <td>HTML5 + Jinja2</td>
-                    <td>Templates</td>
-                    <td>Ativo</td>
-                </tr>
-                <tr>
-                    <td>CSS3</td>
-                    <td>Estilização</td>
-                    <td>Ativo</td>
-                </tr>
-            </body>
-        </table>
+    <div class="galeria">
+        <img src="{{ url_for('static', filename='img/3327022-neymar-agita-web-por-fotos-com-modelo-na-1200x0-2.webp') }}" alt="Neymar">
+        
+        <img src="{{ url_for('static', filename='img/OIP.webp') }}" alt="Neymar">
+    </div>
 
-        <footer>Feito por {{ autor }}</footer>
 </body>
 </html>

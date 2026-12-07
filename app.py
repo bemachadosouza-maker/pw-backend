@@ -5,12 +5,7 @@ app = Flask(__name__)
 
 @app.route("/")
 def inicio():
-    return render_template(
-        "index.html",
-        titulo = "Meu site com  CSS",
-        mensagem = "Estilização carregada diretamente da pasta Static.",
-        autor = "Bernardo S. Machado"
-    )
+    return render_template("index.html", titulo="Minha Galeria")
 
 if __name__ == "__main__":
     app.run(debug=True)
